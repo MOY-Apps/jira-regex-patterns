@@ -1,0 +1,682 @@
+[
+  {
+    "id": "invoice-number",
+    "group": "documents",
+    "title": "Invoice number such as INV-000123",
+    "pattern": "^INV-[0-9]{6}$",
+    "error": "Use the format INV-000123",
+    "valid": [
+      "INV-000123",
+      "INV-999999",
+      "INV-000001"
+    ],
+    "invalid": [
+      "inv-000123",
+      "INV-123",
+      "INV-0001234",
+      "INV 000123"
+    ],
+    "note": "Change the prefix and the number of digits.",
+    "use": "Finance matches a work item to an invoice by its number."
+  },
+  {
+    "id": "invoice-number-year",
+    "group": "documents",
+    "title": "Invoice number with a year",
+    "pattern": "^INV-20[0-9]{2}-[0-9]{4}$",
+    "error": "Use the format INV-2026-0042",
+    "valid": [
+      "INV-2026-0042",
+      "INV-2025-9999",
+      "INV-2030-0001"
+    ],
+    "invalid": [
+      "INV-26-0042",
+      "INV-2026-42",
+      "2026-0042"
+    ],
+    "note": "Accepts the years 2000 to 2099.",
+    "use": "Companies that restart invoice numbers every year."
+  },
+  {
+    "id": "purchase-order",
+    "group": "documents",
+    "title": "Purchase order number",
+    "pattern": "^PO-?[0-9]{4,10}$",
+    "error": "Use PO and 4 to 10 digits, for example PO-2291",
+    "valid": [
+      "PO-2291",
+      "PO2291",
+      "PO-1234567890"
+    ],
+    "invalid": [
+      "PO-12",
+      "po-2291",
+      "PO-12345678901",
+      "2291"
+    ],
+    "note": "The hyphen is optional. Remove `?` to require it.",
+    "use": "Procurement and IT orders."
+  },
+  {
+    "id": "contract-number",
+    "group": "documents",
+    "title": "Contract number by department and year",
+    "pattern": "^(HR|IT|FIN|LEG)-20[0-9]{2}-[0-9]{3}$",
+    "error": "Use department, year and number, for example LEG-2026-014",
+    "valid": [
+      "LEG-2026-014",
+      "IT-2025-001",
+      "HR-2026-999"
+    ],
+    "invalid": [
+      "MKT-2026-014",
+      "LEG-2026-14",
+      "LEG-2026-0140"
+    ],
+    "note": "Replace the list in the brackets with your departments.",
+    "use": "Legal and procurement."
+  },
+  {
+    "id": "change-request",
+    "group": "documents",
+    "title": "Change number such as CHG0012345",
+    "pattern": "^CHG[0-9]{7}$",
+    "error": "Use CHG and 7 digits, for example CHG0012345",
+    "valid": [
+      "CHG0012345",
+      "CHG0000001",
+      "CHG9999999"
+    ],
+    "invalid": [
+      "CHG12345",
+      "chg0012345",
+      "CHG-0012345"
+    ],
+    "note": "Useful when another ITSM tool is the source of the number.",
+    "use": "A Jira work item has to name a change in another system."
+  },
+  {
+    "id": "cost-centre",
+    "group": "documents",
+    "title": "Cost centre with 4 to 6 digits",
+    "pattern": "^[0-9]{4,6}$",
+    "error": "Enter 4 to 6 digits",
+    "valid": [
+      "4100",
+      "41001",
+      "410012"
+    ],
+    "invalid": [
+      "410",
+      "4100123",
+      "41-00",
+      "41 00"
+    ],
+    "note": "For one fixed length write `{5}` instead of `{4,6}`.",
+    "use": "Purchase requests and onboarding forms."
+  },
+  {
+    "id": "jira-key-list",
+    "group": "documents",
+    "title": "One or several Jira keys, separated by commas",
+    "pattern": "^[A-Z][A-Z0-9_]+-[0-9]+(, ?[A-Z][A-Z0-9_]+-[0-9]+)*$",
+    "error": "Enter Jira keys separated by commas, for example APP-12, APP-15",
+    "valid": [
+      "APP-12",
+      "APP-12, APP-15",
+      "IT2-7,OPS-100"
+    ],
+    "invalid": [
+      "app-12",
+      "APP12",
+      "APP-12; APP-15",
+      "APP-12,"
+    ],
+    "note": "Checks the form only, not whether the work item exists.",
+    "use": "Text fields that name related work items."
+  },
+  {
+    "id": "iban",
+    "group": "finance",
+    "title": "IBAN without spaces",
+    "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$",
+    "error": "Enter the IBAN without spaces",
+    "valid": [
+      "DE89370400440532013000",
+      "NO9386011117947",
+      "GB29NWBK60161331926819"
+    ],
+    "invalid": [
+      "DE89 3704 0044 0532 0130 00",
+      "de89370400440532013000",
+      "89370400440532013000"
+    ],
+    "note": "Checks the form, not the check digits.",
+    "use": "Supplier and refund requests."
+  },
+  {
+    "id": "iban-de",
+    "group": "finance",
+    "title": "German IBAN, with or without spaces",
+    "pattern": "^DE[0-9]{2}( ?[0-9]{4}){4} ?[0-9]{2}$",
+    "error": "Enter a German IBAN: DE and 20 digits",
+    "valid": [
+      "DE89370400440532013000",
+      "DE89 3704 0044 0532 0130 00",
+      "DE00 0000 0000 0000 0000 00"
+    ],
+    "invalid": [
+      "DE8937040044053201300",
+      "AT611904300234573201",
+      "DE89-3704-0044-0532-0130-00"
+    ],
+    "note": "The third example is accepted although no such account exists: a pattern cannot check the digits.",
+    "use": "Supplier forms in Germany."
+  },
+  {
+    "id": "bic",
+    "group": "finance",
+    "title": "BIC or SWIFT code",
+    "pattern": "^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$",
+    "error": "Enter a BIC with 8 or 11 characters",
+    "valid": [
+      "COBADEFF",
+      "COBADEFFXXX",
+      "DEUTDEDB110"
+    ],
+    "invalid": [
+      "COBADE",
+      "COBADEFFXX",
+      "cobadeff"
+    ],
+    "note": "Accepts the short and the long form.",
+    "use": "Payment details next to an IBAN."
+  },
+  {
+    "id": "vat-eu",
+    "group": "finance",
+    "title": "EU VAT number",
+    "pattern": "^(AT|BE|BG|CY|CZ|DE|DK|EE|EL|ES|FI|FR|HR|HU|IE|IT|LT|LU|LV|MT|NL|PL|PT|RO|SE|SI|SK|XI)[A-Z0-9+*]{2,12}$",
+    "error": "Enter the VAT number with its country code, for example DE123456789",
+    "valid": [
+      "DE123456789",
+      "ATU12345678",
+      "NL123456789B01",
+      "FRXX123456789"
+    ],
+    "invalid": [
+      "123456789",
+      "GB123456789",
+      "DE 123456789"
+    ],
+    "note": "A broad check by country code. XI is Northern Ireland, EL is Greece. Use VIES to check that the number exists.",
+    "use": "Supplier onboarding."
+  },
+  {
+    "id": "vat-de",
+    "group": "finance",
+    "title": "German VAT number",
+    "pattern": "^DE[0-9]{9}$",
+    "error": "Enter DE and 9 digits",
+    "valid": [
+      "DE123456789",
+      "DE000000001",
+      "DE999999999"
+    ],
+    "invalid": [
+      "DE12345678",
+      "123456789",
+      "de123456789"
+    ],
+    "note": "Form only.",
+    "use": "Invoices and suppliers in Germany."
+  },
+  {
+    "id": "amount",
+    "group": "finance",
+    "title": "Amount with two decimals",
+    "pattern": "^[0-9]{1,9}\\.[0-9]{2}$",
+    "error": "Enter an amount such as 1250.00",
+    "valid": [
+      "0.99",
+      "1250.00",
+      "999999999.00"
+    ],
+    "invalid": [
+      "1250",
+      "1,250.00",
+      "1250,00",
+      "-5.00"
+    ],
+    "note": "For a comma as the decimal sign replace `\\.` with `,`.",
+    "use": "Amounts that are copied into an accounting system."
+  },
+  {
+    "id": "asset-tag",
+    "group": "assets",
+    "title": "Asset tag such as LT-1015",
+    "pattern": "^(LT|PH|MN|SV)-[0-9]{4,6}$",
+    "error": "Use the tag from the sticker, for example LT-1015",
+    "valid": [
+      "LT-1015",
+      "PH-000123",
+      "SV-99999"
+    ],
+    "invalid": [
+      "LT1015",
+      "lt-1015",
+      "XX-1015",
+      "LT-101"
+    ],
+    "note": "Replace the prefixes with your device types.",
+    "use": "Repair requests and stocktaking."
+  },
+  {
+    "id": "serial-number",
+    "group": "assets",
+    "title": "Serial number, general",
+    "pattern": "^[A-Z0-9][A-Z0-9-]{4,24}$",
+    "error": "Enter 5 to 25 capital letters, digits or hyphens",
+    "valid": [
+      "C02ZX9LMQ6",
+      "DL7X4K92",
+      "SN-0987-6543"
+    ],
+    "invalid": [
+      "abc12",
+      "A1",
+      "-12345",
+      "DL7X 4K92"
+    ],
+    "note": "Vendors use different formats, so this only keeps out spaces and stray characters.",
+    "use": "One field for devices from several vendors."
+  },
+  {
+    "id": "dell-service-tag",
+    "group": "assets",
+    "title": "Dell service tag",
+    "pattern": "^[A-Z0-9]{7}$",
+    "error": "Enter the 7 characters of the service tag",
+    "valid": [
+      "7X4K92A",
+      "ABC1234",
+      "1234567"
+    ],
+    "invalid": [
+      "7X4K92",
+      "7X4K92AB",
+      "7x4k92a"
+    ],
+    "note": "Seven capital letters or digits.",
+    "use": "Warranty requests."
+  },
+  {
+    "id": "imei",
+    "group": "assets",
+    "title": "IMEI with 15 digits",
+    "pattern": "^[0-9]{15}$",
+    "error": "Enter the 15 digits of the IMEI. Dial *#06# to see it",
+    "valid": [
+      "490154203237518",
+      "356938035643809",
+      "000000000000000"
+    ],
+    "invalid": [
+      "49015420323751",
+      "49-015420-323751-8",
+      "4901542032375189"
+    ],
+    "note": "Does not check the last digit.",
+    "use": "Company phones and tablets."
+  },
+  {
+    "id": "mac-address",
+    "group": "assets",
+    "title": "MAC address",
+    "pattern": "^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$",
+    "error": "Use the format 00:1A:2B:3C:4D:5E",
+    "valid": [
+      "00:1A:2B:3C:4D:5E",
+      "00-1a-2b-3c-4d-5e",
+      "FF:FF:FF:FF:FF:FF"
+    ],
+    "invalid": [
+      "001A2B3C4D5E",
+      "00:1A:2B:3C:4D",
+      "00:1G:2B:3C:4D:5E"
+    ],
+    "note": "Accepts colons and hyphens.",
+    "use": "Network access and device registration."
+  },
+  {
+    "id": "hostname",
+    "group": "assets",
+    "title": "Computer name such as OSN-LT-0042",
+    "pattern": "^[A-Z]{3}-(LT|PC|SV)-[0-9]{4}$",
+    "error": "Use site, type and number, for example OSN-LT-0042",
+    "valid": [
+      "OSN-LT-0042",
+      "BER-PC-1200",
+      "MUC-SV-0001"
+    ],
+    "invalid": [
+      "OSN-LT-42",
+      "osn-lt-0042",
+      "OSNA-LT-0042",
+      "OSN_LT_0042"
+    ],
+    "note": "Change the parts to your naming rule.",
+    "use": "Server and client names."
+  },
+  {
+    "id": "rack-position",
+    "group": "assets",
+    "title": "Rack position such as R12-U07",
+    "pattern": "^R[0-9]{2}-U([0-3][0-9]|4[0-8])$",
+    "error": "Use rack and height unit, for example R12-U07",
+    "valid": [
+      "R12-U07",
+      "R01-U42",
+      "R99-U48"
+    ],
+    "invalid": [
+      "R12-U49",
+      "R1-U07",
+      "R12U07"
+    ],
+    "note": "Height units up to 48. U00 is also accepted.",
+    "use": "Data centre requests."
+  },
+  {
+    "id": "phone-international",
+    "group": "contact",
+    "title": "International phone number, digits only",
+    "pattern": "^\\+[1-9][0-9]{7,14}$",
+    "error": "Enter the number with country code and no spaces, for example +4954112345",
+    "valid": [
+      "+4954112345",
+      "+380441234567",
+      "+12025550123"
+    ],
+    "invalid": [
+      "054112345",
+      "+49 541 12345",
+      "+0123456789",
+      "004954112345"
+    ],
+    "note": "Follows the E.164 limit of 15 digits.",
+    "use": "Numbers that an integration will dial or send messages to."
+  },
+  {
+    "id": "phone-loose",
+    "group": "contact",
+    "title": "Phone number with spaces and brackets",
+    "pattern": "^\\+?[0-9][0-9 ()/-]{6,20}$",
+    "error": "Enter a phone number, for example +49 541 12345",
+    "valid": [
+      "+49 541 12345",
+      "0541/12345",
+      "0541 (123) 45-67"
+    ],
+    "invalid": [
+      "12345",
+      "call me",
+      "+49 541 12345 ext. 7"
+    ],
+    "note": "Use it when people read the number and no system needs it.",
+    "use": "Contact fields in request forms."
+  },
+  {
+    "id": "email",
+    "group": "contact",
+    "title": "Email address",
+    "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,24}$",
+    "error": "Enter an email address",
+    "valid": [
+      "name@example.com",
+      "first.last+jira@mail.example.org",
+      "a@b.co"
+    ],
+    "invalid": [
+      "name@example",
+      "name example.com",
+      "name@@example.com",
+      "name@example.com "
+    ],
+    "note": "Keeps out typing mistakes. Only a message proves that the address exists.",
+    "use": "Contact person outside Jira."
+  },
+  {
+    "id": "email-company",
+    "group": "contact",
+    "title": "Email address of one company only",
+    "pattern": "^[A-Za-z0-9._%+-]+@example\\.com$",
+    "error": "Use your company email address",
+    "valid": [
+      "anna@example.com",
+      "it.support@example.com",
+      "a-b@example.com"
+    ],
+    "invalid": [
+      "anna@gmail.com",
+      "anna@examplexcom",
+      "anna@mail.example.com"
+    ],
+    "note": "Replace `example\\.com`. Keep the backslash before the dot.",
+    "use": "Access requests that must use a work address."
+  },
+  {
+    "id": "postcode-de",
+    "group": "contact",
+    "title": "German postal code",
+    "pattern": "^[0-9]{5}$",
+    "error": "Enter 5 digits",
+    "valid": [
+      "49080",
+      "01067",
+      "10115"
+    ],
+    "invalid": [
+      "4908",
+      "490800",
+      "D-49080"
+    ],
+    "note": "Keep the field a text field, so the leading zero is not lost.",
+    "use": "Delivery addresses in Germany."
+  },
+  {
+    "id": "postcode-uk",
+    "group": "contact",
+    "title": "UK postcode",
+    "pattern": "^[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2}$",
+    "error": "Enter the postcode with a space, for example SW1A 1AA",
+    "valid": [
+      "SW1A 1AA",
+      "M1 1AE",
+      "CR2 6XH"
+    ],
+    "invalid": [
+      "SW1A1AA",
+      "sw1a 1aa",
+      "12345"
+    ],
+    "note": "Checks the form, not whether the postcode exists.",
+    "use": "Delivery addresses in the UK."
+  },
+  {
+    "id": "date-iso",
+    "group": "dates-and-versions",
+    "title": "Date as YYYY-MM-DD",
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+    "error": "Use the format 2026-12-31",
+    "valid": [
+      "2026-12-31",
+      "2027-01-01",
+      "2026-02-29"
+    ],
+    "invalid": [
+      "31.12.2026",
+      "2026-13-01",
+      "2026-1-1",
+      "2026-12-32"
+    ],
+    "note": "The third example passes although 2026 is not a leap year. Use a date field if you can.",
+    "use": "Text that another system exports or imports."
+  },
+  {
+    "id": "date-german",
+    "group": "dates-and-versions",
+    "title": "Date as DD.MM.YYYY",
+    "pattern": "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.[0-9]{4}$",
+    "error": "Use the format 31.12.2026",
+    "valid": [
+      "31.12.2026",
+      "01.01.2027",
+      "15.06.2026"
+    ],
+    "invalid": [
+      "2026-12-31",
+      "1.1.2027",
+      "31.13.2026"
+    ],
+    "note": "Does not know how many days a month has.",
+    "use": "Forms in German."
+  },
+  {
+    "id": "time-24h",
+    "group": "dates-and-versions",
+    "title": "Time, 24 hours",
+    "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+    "error": "Use the format 14:30",
+    "valid": [
+      "14:30",
+      "00:00",
+      "23:59"
+    ],
+    "invalid": [
+      "24:00",
+      "2:30",
+      "14:60",
+      "2:30 PM"
+    ],
+    "note": "Two digits for the hour.",
+    "use": "Maintenance windows."
+  },
+  {
+    "id": "quarter",
+    "group": "dates-and-versions",
+    "title": "Quarter such as 2026-Q4",
+    "pattern": "^20[0-9]{2}-Q[1-4]$",
+    "error": "Use the format 2026-Q4",
+    "valid": [
+      "2026-Q4",
+      "2027-Q1",
+      "2030-Q3"
+    ],
+    "invalid": [
+      "Q4 2026",
+      "2026-Q5",
+      "2026-q4"
+    ],
+    "note": "Sorts correctly as text.",
+    "use": "Planning and budget fields."
+  },
+  {
+    "id": "semver",
+    "group": "dates-and-versions",
+    "title": "Version number such as 2.14.0",
+    "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$",
+    "error": "Use the format 2.14.0",
+    "valid": [
+      "2.14.0",
+      "0.1.0",
+      "3.0.0-beta.1"
+    ],
+    "invalid": [
+      "2.14",
+      "v2.14.0",
+      "02.14.0"
+    ],
+    "note": "Covers the main part and a pre-release label of semantic versioning.",
+    "use": "Bug reports that name the affected version."
+  },
+  {
+    "id": "ipv4",
+    "group": "technical",
+    "title": "IPv4 address",
+    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$",
+    "error": "Enter an IP address, for example 192.168.1.10",
+    "valid": [
+      "192.168.1.10",
+      "0.0.0.0",
+      "255.255.255.255"
+    ],
+    "invalid": [
+      "256.1.1.1",
+      "192.168.1",
+      "192.168.01.10",
+      "192.168.1.10/24"
+    ],
+    "note": "Each part goes up to 255.",
+    "use": "Firewall and server requests."
+  },
+  {
+    "id": "ipv4-cidr",
+    "group": "technical",
+    "title": "IPv4 network such as 10.0.0.0/16",
+    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])/(3[0-2]|[12]?[0-9])$",
+    "error": "Enter a network, for example 10.0.0.0/16",
+    "valid": [
+      "10.0.0.0/16",
+      "192.168.1.0/24",
+      "0.0.0.0/0"
+    ],
+    "invalid": [
+      "10.0.0.0",
+      "10.0.0.0/33",
+      "10.0.0/16"
+    ],
+    "note": "The mask goes up to 32.",
+    "use": "Firewall rules."
+  },
+  {
+    "id": "url-https",
+    "group": "technical",
+    "title": "Web address with https",
+    "pattern": "^https://[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:[0-9]{1,5})?(/[^ ]*)?$",
+    "error": "Enter a full address that starts with https://",
+    "valid": [
+      "https://example.com",
+      "https://shop.example.com/cart?id=5",
+      "https://example.com:8443/login"
+    ],
+    "invalid": [
+      "http://example.com",
+      "example.com",
+      "https://example",
+      "https://example.com/my page"
+    ],
+    "note": "To accept http as well, write `https?`.",
+    "use": "Bug reports and access requests."
+  },
+  {
+    "id": "hex-colour",
+    "group": "technical",
+    "title": "Hex colour",
+    "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$",
+    "error": "Use the format #1868DB",
+    "valid": [
+      "#1868DB",
+      "#fff",
+      "#00A3BF"
+    ],
+    "invalid": [
+      "1868DB",
+      "#1868D",
+      "#GGGGGG"
+    ],
+    "note": "Accepts three and six digits.",
+    "use": "Design and brand requests."
+  }
+]
